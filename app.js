@@ -28,23 +28,22 @@
   const go = (id) => $(id).scrollIntoView();
 
   const commands = {
-    help: () => print(t('whoami, projets, outils, regles, contact, lang, clear… et une commande cachée.', 'whoami, projects, tools, rules, contact, lang, clear… and one hidden command.')),
+    help: () => print(t('whoami, projet, outils, contact, lang, clear… et une commande cachée.', 'whoami, project, tools, contact, lang, clear… and one hidden command.')),
     whoami: () => {
       print(t('Je construis des outils,', 'I build tools,'));
       print(t('je casse mes propres labos,', 'I break my own labs,'));
       print(t("je documente ce que j'apprends.", 'I write down what I learn.'));
     },
-    projets: () => { print('AgentTrail, CodeXdecodE, META AI TRADER, Lab Docker'); go('projets'); },
+    projet: () => { print('AgentTrail'); go('projet'); },
     outils: () => print('python, typescript, docker, kali linux, fastapi, postgresql'),
-    regles: () => { print(t('Uniquement des cibles autorisées.', 'Authorized targets only.')); go('regles'); },
     contact: () => { print('Cod3XdecodE@protonmail.com'); go('contact'); },
     lang: () => { setLang(fr() ? 'en' : 'fr', true); print(t('Langue : français', 'Language: English')); },
     clear: () => out.replaceChildren(),
     fsociety: () => print('we are fsociety', 'boom'),
     sudo: () => print(t('Bien essayé.', 'Nice try.')),
-    ls: () => print('whoami  projets  outils  regles  contact  .fsociety'),
+    ls: () => print('whoami  projet  outils  contact  .fsociety'),
   };
-  const alias = { projects: 'projets', tools: 'outils', rules: 'regles', 'règles': 'regles', './fsociety': 'fsociety', '.fsociety': 'fsociety', aide: 'help', '?': 'help', cls: 'clear' };
+  const alias = { project: 'projet', projects: 'projet', projets: 'projet', tools: 'outils', './fsociety': 'fsociety', '.fsociety': 'fsociety', aide: 'help', '?': 'help', cls: 'clear' };
 
   const past = []; let at = 0;
   function run(raw) {
@@ -58,7 +57,7 @@
   }
 
   function drawKeys() {
-    keys.replaceChildren(...(fr() ? ['whoami', 'projets', 'outils', 'contact', './fsociety'] : ['whoami', 'projects', 'tools', 'contact', './fsociety']).map((k) => {
+    keys.replaceChildren(...(fr() ? ['whoami', 'projet', 'outils', 'contact', './fsociety'] : ['whoami', 'project', 'tools', 'contact', './fsociety']).map((k) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => run(k); return b;
     }));
   }
